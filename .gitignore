@@ -1,0 +1,6 @@
+bin/
+obj/
+.localappdata/
+*.db
+*.db-shm
+*.db-wal

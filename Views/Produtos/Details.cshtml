@@ -1,0 +1,7 @@
+@model Produto
+@{ ViewData["Title"] = "Detalhes"; }
+<div class="d-flex justify-content-between mb-4"><div><h1>@Model.Nome</h1><span class="text-muted">Código @Model.Codigo</span></div><div><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a> <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a></div></div>
+<div class="card mb-4"><div class="card-body row"><div class="col"><small>Preço base</small><div class="fs-5">@Model.PrecoBase.ToString("C")</div></div><div class="col"><small>Status</small><div>@(Model.Ativo ? "Ativo" : "Inativo")</div></div><div class="col"><small>Embalagens</small><div>@Model.Embalagens.Count</div></div></div></div>
+<h4>Embalagens</h4><div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Descrição</th><th>Unidade</th><th>Conversão</th><th>Código de barras</th><th>Preço</th></tr></thead><tbody>
+@foreach (var e in Model.Embalagens) { <tr><td>@e.Descricao</td><td>@e.Unidade</td><td>@e.FatorConversao.ToString("0.####")</td><td>@(e.CodigoBarras ?? "—")</td><td>@e.PrecoVenda.ToString("C")</td></tr> }
+</tbody></table></div>
