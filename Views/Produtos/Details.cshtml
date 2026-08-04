@@ -1,7 +1,39 @@
 @model Produto
 @{ ViewData["Title"] = "Detalhes"; }
-<div class="d-flex justify-content-between mb-4"><div><h1>@Model.Nome</h1><span class="text-muted">Código @Model.Codigo</span></div><div><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a> <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a></div></div>
-<div class="card mb-4"><div class="card-body row"><div class="col"><small>Preço base</small><div class="fs-5">@Model.PrecoBase.ToString("C")</div></div><div class="col"><small>Status</small><div>@(Model.Ativo ? "Ativo" : "Inativo")</div></div><div class="col"><small>Embalagens</small><div>@Model.Embalagens.Count</div></div></div></div>
-<h4>Embalagens</h4><div class="table-responsive"><table class="table table-bordered"><thead><tr><th>Descrição</th><th>Unidade</th><th>Conversão</th><th>Código de barras</th><th>Preço</th></tr></thead><tbody>
-@foreach (var e in Model.Embalagens) { <tr><td>@e.Descricao</td><td>@e.Unidade</td><td>@e.FatorConversao.ToString("0.####")</td><td>@(e.CodigoBarras ?? "—")</td><td>@e.PrecoVenda.ToString("C")</td></tr> }
-</tbody></table></div>
+
+<header class="d-flex justify-content-between mb-4">
+    <section aria-labelledby="titulo-produto">
+        <h1 id="titulo-produto">@Model.Nome</h1>
+        <p class="text-muted">Código @Model.Codigo</p>
+    </section>
+    <nav aria-label="Ações do produto">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+    </nav>
+</header>
+
+<article class="card mb-4" aria-labelledby="dados-produto">
+    <section class="card-body">
+        <h2 id="dados-produto" class="h4">Dados do produto</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Preço base</dt><dd class="col-sm-8">@Model.PrecoBase.ToString("C")</dd>
+            <dt class="col-sm-4">Status</dt><dd class="col-sm-8">@(Model.Ativo ? "Ativo" : "Inativo")</dd>
+            <dt class="col-sm-4">Quantidade de embalagens</dt><dd class="col-sm-8">@Model.Embalagens.Count</dd>
+        </dl>
+    </section>
+</article>
+
+<section aria-labelledby="titulo-embalagens">
+    <h2 id="titulo-embalagens" class="h4">Embalagens</h2>
+    <section class="table-responsive">
+        <table class="table table-bordered">
+            <thead><tr><th>Descrição</th><th>Unidade</th><th>Conversão</th><th>Código de barras</th><th>Preço</th></tr></thead>
+            <tbody>
+                @foreach (var e in Model.Embalagens)
+                {
+                    <tr><td>@e.Descricao</td><td>@e.Unidade</td><td>@e.FatorConversao.ToString("0.####")</td><td>@(e.CodigoBarras ?? "—")</td><td>@e.PrecoVenda.ToString("C")</td></tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</section>
